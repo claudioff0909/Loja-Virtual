@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha Loja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Loja online simples com gerenciador — 100% em HTML + JS (localStorage)." />
+  <style>
+    .container { max-width: 1100px }
+    .shadow-soft { box-shadow: 0 10px 25px rgba(0,0,0,.06) }
+    .modal-bg { background: rgba(0,0,0,.45) }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- NAV -->
+  <header class="bg-white/90 sticky top-0 z-50 backdrop-blur border-b">
+    <nav class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <span id="storeNameHead" class="font-semibold text-xl">Minha Loja</span>
+      <span class="text-gray-400">·</span>
+      <a href="#loja" class="px-3 py-1 rounded-full hover:bg-gray-100 text-sm" id="navLoja">Loja</a>
+      <a href="#admin" class="px-3 py-1 rounded-full hover:bg-gray-100 text-sm" id="navAdmin">Gerenciador</a>
+      <div class="ml-auto flex items-center gap-3">
+        <input id="searchInput" type="search" placeholder="Buscar produtos..." class="border rounded-lg px-3 py-1.5 text-sm w-56" />
+        <select id="categoryFilter" class="border rounded-lg px-2 py-1.5 text-sm">
+          <option value="">Todas as categorias</option>
+        </select>
+        <select id="sortSelect" class="border rounded-lg px-2 py-1.5 text-sm">
+          <option value="recent">Mais recentes</option>
+          <option value="priceAsc">Menor preço</option>
+          <option value="priceDesc">Maior preço</option>
+          <option value="nameAsc">Nome (A–Z)</option>
+        </select>
+        <button id="cartBtn" class="relative bg-black text-white px-3 py-2 rounded-xl text-sm">
+          Carrinho <span id="cartCount" class="ml-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-white text-black text-xs">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container mx-auto px-4 py-6">
+    <!-- Loja -->
+    <section id="viewLoja" class="grid gap-6">
+      <div class="bg-white p-4 rounded-2xl shadow-soft flex items-center justify-between">
+        <div>
+          <h1 class="text-2xl font-semibold" id="storeNameTitle">Minha Loja</h1>
+          <p class="text-sm text-gray-500">Catálogo de produtos</p>
+        </div>
+        <div class="text-right text-sm text-gray-500">
+          <span id="storeWhats"></span>
+        </div>
+      </div>
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <p id="noResultsMsg" class="hidden text-center text-gray-500">Nenhum produto encontrado.</p>
+    </s
